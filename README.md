@@ -39,7 +39,7 @@ val res = drag.handle(Key.SPACE) // Dropped card c2 in Doing, position 1 of 1
 - **Errors**: `BoardException(code, line)` thrown on validation failures, malformed files, or limit violations.
 - **Limits**: 5 MiB file size, 500 characters for titles, 1,000 cards per column.
 
-## Why not <best-known alternative>?
+## Why not an existing alternative?
 
 Every move is possible and announced from the keyboard, and saves are atomic.
 
