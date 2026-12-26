@@ -6,12 +6,24 @@ Kanban board core with keyboard-only drag and drop and screen reader announcemen
 
 Desktop kanban boards usually support moving cards only with a mouse, which shuts out keyboard and screen reader users, and they lose data when the app crashes while saving. Compose Multiplatform gives the widgets but not the move model. This library is the UI-free core: a board model, a keyboard drag controller with spoken announcements, undo and redo, and atomic local persistence, so a Compose Desktop window only renders state and forwards keys.
 
+## Scope and integration
+
+This is the logic core: it has no Compose dependency and no user interface. In a Compose Desktop app, map key events to
+`Key`, pass them to `DragController.handle`, and draw the `Board` it returns. It has not been tested in a Compose
+application.
+
 ## Installation
 
-Add the dependency to your `build.gradle.kts` (replace `x.y.z` with the latest version):
+The artifact is not on Maven Central yet. Clone the repository next to your project and include its build:
 
 ```kotlin
-implementation("io.github.trysac:compose-desktop-kanban:x.y.z")
+// settings.gradle.kts
+includeBuild("../u945-compose-desktop-kanban")
+
+// build.gradle.kts
+dependencies {
+    implementation("io.github.trysac:compose-desktop-kanban:0.1.0")
+}
 ```
 
 ## Usage
